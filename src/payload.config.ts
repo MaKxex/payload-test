@@ -70,14 +70,14 @@ export default buildConfig({
 
 	// database-adapter-config-start
 	// db: mongooseAdapter({
-	// 	url: process.env.POSTGRES_URL,
+	// 	url: process.env.DATABASE_URL,
 	// }),
 
 	db: postgresAdapter({
 		// Postgres-specific arguments go here.
 		// `pool` is required.
 		pool: {
-			connectionString: process.env.POSTGRES_URL,
+			connectionString: process.env.DATABASE_URL,
 		},
 	}),
 
