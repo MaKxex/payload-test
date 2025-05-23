@@ -33,7 +33,7 @@ export type ProductData = {
     meta?: {
         image?: any
     }
-    images?: ProductImage[]
+    image?: ProductImage[]
     variations?: ProductVariant[]
 }
 
@@ -47,13 +47,11 @@ export const ProductCard: React.FC<{
     const { name, slug, variations = [] } = product
     console.log(slug);
 
-    // Находим минимальную цену среди вариантов
     const minPrice =
         variations.length > 0
             ? Math.min(...variations.map((variant) => variant.price))
             : null
 
-    // Получаем изображение из первого изображения продукта
     const metaImage = product?.image?.[0]?.image
 
     return (
