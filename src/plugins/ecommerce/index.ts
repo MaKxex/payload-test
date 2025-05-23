@@ -8,7 +8,7 @@ import { ProductVariations } from './collections/ProductVariations';
 export const ecommercePlugin =
     () =>
         (incomingConfig: Config): Config => {
-            let config = { ...incomingConfig };
+            const config = { ...incomingConfig };
 
             // Add eCommerce collections
             config.collections = [
