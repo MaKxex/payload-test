@@ -1,5 +1,6 @@
 // storage-adapter-import-placeholder
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 
 import { en } from '@payloadcms/translations/languages/en'
 import { ru } from '@payloadcms/translations/languages/ru'
@@ -69,14 +70,14 @@ export default buildConfig({
 
 	// database-adapter-config-start
 	// db: mongooseAdapter({
-	// 	url: process.env.DATABASE_URI,
+	// 	url: process.env.POSTGRES_URL,
 	// }),
 
 	db: postgresAdapter({
 		// Postgres-specific arguments go here.
 		// `pool` is required.
 		pool: {
-			connectionString: process.env.DATABASE_URI,
+			connectionString: process.env.POSTGRES_URL,
 		},
 	}),
 
@@ -112,6 +113,15 @@ export default buildConfig({
 	globals: [Header, Footer],
 	plugins: [
 		...plugins,
+		vercelBlobStorage({
+			enabled: true, // Optional, defaults to true
+			// Specify which collections should use Vercel Blob
+			collections: {
+				media: true,
+			},
+			// Token provided by Vercel once Blob storage is added to your Vercel project
+			token: process.env.BLOB_READ_WRITE_TOKEN,
+		}),
 		stripePlugin({
 			stripeSecretKey: (() => {
 				if (!process.env.STRIPE_SECRET_KEY) {
@@ -120,7 +130,7 @@ export default buildConfig({
 				return process.env.STRIPE_SECRET_KEY;
 			})(),
 		}),
-		ecommercePlugin()
+		ecommercePlugin(),
 		// storage-adapter-placeholder
 	],
 	secret: process.env.PAYLOAD_SECRET,
