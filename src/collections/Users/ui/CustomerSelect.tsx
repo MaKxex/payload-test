@@ -28,7 +28,7 @@ export const CustomerSelect: React.FC<TextField> = props => {
 
                 if (res?.data) {
                     const fetchedCustomers = res.data.reduce(
-                        (acc, item) => {
+                        (acc: any, item: any) => {
                             acc.push({
                                 label: item.name || item.email || item.id,
                                 value: item.id,
@@ -77,7 +77,7 @@ export const CustomerSelect: React.FC<TextField> = props => {
                 </a>
                 {'.'}
             </p>
-            <Select {...props} label="" options={options} />
+            <Select {...props} options={options} />
             {Boolean(stripeCustomerID) && (
                 <div>
                     <div>

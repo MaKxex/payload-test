@@ -4,6 +4,10 @@ export const loginAfterCreate = async ({
     req,
     req: { payload, body = {}, res },
     operation,
+}: {
+    doc: any,
+    req: any,
+    operation: string
 }) => {
     if (operation === 'create' && !req.user) {
         const { email, password } = body

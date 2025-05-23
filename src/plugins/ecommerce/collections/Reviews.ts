@@ -42,7 +42,9 @@ const Reviews: CollectionConfig = {
         beforeChange: [
             ({ req, data, operation }) => {
                 if (operation === 'create') {
-                    data.user = req.user.id;
+                    if (req.user && req.user.id) {
+                        data.user = req.user.id;
+                    }
                 }
                 return data;
             },

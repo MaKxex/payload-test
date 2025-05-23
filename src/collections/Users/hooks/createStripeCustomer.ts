@@ -14,7 +14,7 @@ export const createStripeCustomer = async ({ req, data, operation }: { req: any,
                 email: data.email,
             })
 
-            if (existingCustomer.data.length) {
+            if (existingCustomer.data.length && existingCustomer.data[0]) {
                 // existing customer found, assign the ID to the user
                 return {
                     ...data,

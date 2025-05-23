@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { admins } from '../../access/admins'
+import { admins, fieldLevelAdmins } from '../../access/admins'
 import { anyone } from '../../access/anyone'
 import adminsAndUser from '@/access/adminsAndUser'
 import { checkRole } from './hooks/checkRole'
@@ -23,7 +23,7 @@ const Users: CollectionConfig = {
     create: anyone,
     update: adminsAndUser,
     delete: admins,
-    admin: ({ req: { user } }) => checkRole(['admin'], user),
+    admin: ({ req: { user } }) => checkRole(['admin'], user ?? undefined),
   },
   hooks: {
     beforeChange: [createStripeCustomer],
@@ -66,9 +66,9 @@ const Users: CollectionConfig = {
         beforeChange: [ensureFirstUserIsAdmin],
       },
       access: {
-        read: admins,
-        create: admins,
-        update: admins,
+        read: fieldLevelAdmins,
+        create: fieldLevelAdmins,
+        update: fieldLevelAdmins,
       },
     },
     // {
@@ -86,7 +86,7 @@ const Users: CollectionConfig = {
       label: 'Stripe Customer',
       type: 'text',
       access: {
-        read: ({ req: { user } }) => checkRole(['admin'], user),
+        read: ({ req: { user } }) => checkRole(['admin'], user ?? undefined),
       },
       admin: {
         position: 'sidebar',

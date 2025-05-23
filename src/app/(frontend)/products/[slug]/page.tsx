@@ -6,9 +6,9 @@ import type { Product } from '@/payload-types'
 import configPromise from '@payload-config'
 
 interface Props {
-    params: {
+    params: Promise<{
         slug: string
-    }
+    }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

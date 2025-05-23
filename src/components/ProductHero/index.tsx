@@ -7,7 +7,7 @@ interface ProductHeroProps {
 }
 
 export const ProductHero: React.FC<ProductHeroProps> = ({ product }) => {
-    const firstImage = product.images?.[0]?.image
+    const firstImage = typeof product.image === 'object' && product.image !== null ? product.image : undefined
 
     return (
         <div className="container py-12">

@@ -1,10 +1,13 @@
-import type { AccessArgs } from 'payload'
-
+import type { Access, FieldAccess } from 'payload'
 import { checkRole } from '@/collections/Users/hooks/checkRole'
-import type { User } from '../payload-types'
+import { User } from '@/payload-types'
 
-type isAdmin = (args: AccessArgs<User>) => boolean
+// Функция для доступа к полям
+export const fieldLevelAdmins: FieldAccess = ({ req }) => {
+    return checkRole(['admin'], req.user ?? undefined)
+}
 
-export const admins: isAdmin = ({ req: { user } }) => {
-    return checkRole(['admin'], user)
+// Функция для доступа к коллекции
+export const admins: Access = ({ req }) => {
+    return checkRole(['admin'], req.user ?? undefined)
 }

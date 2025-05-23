@@ -24,7 +24,10 @@ export const Colors: CollectionConfig = {
             name: 'hexCode',
             type: 'text',
             required: true,
-            validate: (value: string) => {
+            validate: (value: string | string[] | null | undefined) => {
+                if (typeof value !== 'string') {
+                    return 'Please enter a valid hex color code (e.g. #FF0000)';
+                }
                 if (!/^#[0-9A-F]{6}$/i.test(value)) {
                     return 'Please enter a valid hex color code (e.g. #FF0000)';
                 }
